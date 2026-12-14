@@ -3,14 +3,168 @@
 
   const STORAGE_KEY_CHECKED = 'ig_unfollow_checked_v1';
   const STORAGE_KEY_THEME = 'ig_unfollow_theme_v1';
+  const STORAGE_KEY_LANG = 'ig_unfollow_lang_v1';
   const PAGE_SIZE = 100;
 
-  // App state
+  const I18N = {
+    tr: {
+      navGuide: 'Nasıl indirilir?',
+      eyebrow: 'Şifresiz • Tamamen tarayıcında çalışır',
+      heroTitle: 'Seni geri takip etmeyenleri sessizce bul.',
+      heroSub:
+        "Instagram'dan indirdiğin ZIP, JSON veya HTML dosyasını aşağıya bırak. Verilerin hiçbir sunucuya gitmez; liste anında karşılaştırılır ve tek tıkla profillere gidebilirsin.",
+      heroSubAlt:
+        'Drop your Instagram export (ZIP, JSON or HTML) below. Everything stays in your browser — no login, no server.',
+      guideTitle: 'Instagram verilerini nasıl indirirsin?',
+      close: 'Kapat',
+      guideStep1:
+        "Instagram'da <strong>Ayarlar → Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir</strong> yolunu aç.",
+      guideStep2:
+        '<strong>Bilgilerinin bir kısmı</strong> seçeneğinden yalnızca <strong>Bağlantılar → Takipçiler ve takip edilenler</strong> kutusunu işaretle.',
+      guideStep3:
+        'Tarih aralığını <strong>Tüm zamanlar</strong>, formatı <strong>JSON</strong> (veya HTML) seçip indir.',
+      guideStep4:
+        'Gelen <code>.zip</code> dosyasını açmadan aşağıya sürükle. İstersen içindeki <code>followers_1.json</code> ve <code>following.json</code> dosyalarını da bırakabilirsin.',
+      dropTitle: 'Dosyalarını buraya sürükle',
+      dropHint:
+        '<code>.zip</code> arşivi veya <code>followers</code> / <code>following</code> (<code>.json</code>, <code>.html</code>) dosyaları desteklenir.',
+      chooseFiles: 'Dosya Seç',
+      tryDemo: 'Örnek veriyle bak',
+      clear: 'Temizle',
+      unclassifiedTitle: 'Bu dosyaların türünü adından anlayamadık, hangisi olduğunu seç:',
+      statNotFollowingBack: 'Seni takip etmeyen',
+      statFollowers: 'Takipçi',
+      statFollowing: 'Takip edilen',
+      statMutuals: 'Karşılıklı',
+      statFans: 'Takip etmediklerin',
+      progressTitle: 'Kontrol durumu',
+      resetMarks: 'İşaretleri sıfırla',
+      progressHint:
+        '"Profile git" dediğinde Instagram sayfası yeni sekmede açılır ve kişi listede otomatik işaretlenir. Instagram kuralları gereği dışarıdan otomatik takipten çıkarma yapılmaz.',
+      tabNotFollowingBack: 'Seni takip etmeyenler',
+      tabFans: 'Takip etmediklerin',
+      tabMutuals: 'Karşılıklı',
+      tabFollowing: 'Takip ettiklerin',
+      tabFollowers: 'Takipçilerin',
+      searchPlaceholder: 'Kullanıcı adı ara...',
+      sortUnchecked: 'İşaretlenmemişler üstte',
+      sortAZ: 'A → Z',
+      sortZA: 'Z → A',
+      sortNewest: 'En yeni',
+      sortOldest: 'En eski',
+      hideChecked: 'İşaretlileri gizle',
+      copy: 'Kopyala',
+      copied: 'Kopyalandı',
+      footerPrivacy: 'Tüm işlemler cihazında gerçekleşir, hiçbir veri kaydedilmez.',
+      roleFollowers: 'Takipçi',
+      roleFollowing: 'Takip edilen',
+      btnFollowers: 'Takipçilerim',
+      btnFollowing: 'Takip ettiklerim',
+      openProfile: 'Profile git ↗',
+      unfollowLink: 'Takipten çık ↗',
+      peopleShown: (n) => `${n.toLocaleString('tr-TR')} kişi`,
+      progressFmt: (done, total, pct) => `${done} / ${total} (%${pct})`,
+      loadMoreFmt: (n) => `Daha fazla göster (${n} kaldı)`,
+      emptySearch: (q) => `"${q}" ile eşleşen hesap bulunamadı.`,
+      emptyAllChecked: 'Listedeki herkesi kontrol ettin.',
+      emptyNoUnfollowers: 'Takip ettiğin herkes seni geri takip ediyor.',
+      emptyDefault: 'Bu listede gösterilecek kimse yok.',
+      needFollowing: 'Takipçilerin yüklendi. Karşılaştırma için "following.json" (veya HTML) dosyasını da bırak.',
+      needFollowers: 'Takip ettiklerin yüklendi. Karşılaştırma için "followers_1.json" (veya HTML) dosyasını da bırak.',
+      zipReading: (name) => `"${name}" arşivi okunuyor...`,
+      zipUnavailable: 'ZIP okuyucu yüklenemedi. ZIP içindeki JSON/HTML dosyalarını çıkarıp bırakabilirsin.',
+      zipEmpty: (name) => `"${name}" içinde takipçi/takip edilen dosyası bulunamadı.`,
+      zipErr: (name) => `"${name}" okunamadı. Geçerli bir ZIP dosyası olduğundan emin ol.`,
+      readErr: (name) => `"${name}" dosyası okunamadı.`,
+      parseErr: (name) => `"${name}" ayrıştırılamadı.`,
+      unsupportedErr: (name) => `Desteklenmeyen dosya: "${name}". Lütfen .zip, .json veya .html yükle.`,
+      copyErr: 'Panoya kopyalanamadı. TXT olarak indirebilirsin.',
+      usersCount: (n) => `${n} kişi`,
+      dateLocale: 'tr-TR',
+    },
+    en: {
+      navGuide: 'How to export?',
+      eyebrow: 'No password • Runs locally in your browser',
+      heroTitle: 'Quietly find who stopped following back.',
+      heroSub:
+        'Drop your Instagram data export (ZIP, JSON or HTML) below. Nothing is uploaded to any server — compare instantly and jump to profiles in one click.',
+      heroSubAlt:
+        "Instagram'dan indirdiğin ZIP, JSON veya HTML dosyasını bırak. Verilerin cihazından çıkmaz.",
+      guideTitle: 'How to download your Instagram data',
+      close: 'Close',
+      guideStep1:
+        'In Instagram, go to <strong>Settings → Accounts Center → Your information and permissions → Download your information</strong>.',
+      guideStep2:
+        'Choose <strong>Some of your information</strong> and select only <strong>Connections → Followers and following</strong>.',
+      guideStep3:
+        'Set Date range to <strong>All time</strong> and Format to <strong>JSON</strong> (or HTML), then create files.',
+      guideStep4:
+        'Drop the downloaded <code>.zip</code> directly below — no need to unzip. Or drop <code>followers_1.json</code> and <code>following.json</code>.',
+      dropTitle: 'Drop your files here',
+      dropHint:
+        'Supports <code>.zip</code> archives or <code>followers</code> / <code>following</code> (<code>.json</code>, <code>.html</code>) files.',
+      chooseFiles: 'Choose files',
+      tryDemo: 'Try sample data',
+      clear: 'Clear',
+      unclassifiedTitle: "Couldn't tell the type from the filename — pick which list it belongs to:",
+      statNotFollowingBack: 'Not following back',
+      statFollowers: 'Followers',
+      statFollowing: 'Following',
+      statMutuals: 'Mutuals',
+      statFans: "You don't follow",
+      progressTitle: 'Review progress',
+      resetMarks: 'Reset marks',
+      progressHint:
+        'Clicking "Unfollow" opens their Instagram profile in a new tab and marks them as reviewed. Instagram does not allow external sites to unfollow automatically.',
+      tabNotFollowingBack: 'Not following back',
+      tabFans: "You don't follow",
+      tabMutuals: 'Mutuals',
+      tabFollowing: 'Following',
+      tabFollowers: 'Followers',
+      searchPlaceholder: 'Search username...',
+      sortUnchecked: 'Unchecked first',
+      sortAZ: 'A → Z',
+      sortZA: 'Z → A',
+      sortNewest: 'Newest first',
+      sortOldest: 'Oldest first',
+      hideChecked: 'Hide reviewed',
+      copy: 'Copy',
+      copied: 'Copied',
+      footerPrivacy: 'Everything runs on your device. No data is stored or sent anywhere.',
+      roleFollowers: 'Followers',
+      roleFollowing: 'Following',
+      btnFollowers: 'Followers',
+      btnFollowing: 'Following',
+      openProfile: 'Open profile ↗',
+      unfollowLink: 'Unfollow ↗',
+      peopleShown: (n) => `${n.toLocaleString('en-US')} accounts`,
+      progressFmt: (done, total, pct) => `${done} / ${total} (${pct}%)`,
+      loadMoreFmt: (n) => `Show more (${n} left)`,
+      emptySearch: (q) => `No accounts matching "${q}".`,
+      emptyAllChecked: "You've reviewed everyone on this list.",
+      emptyNoUnfollowers: 'Everyone you follow follows you back.',
+      emptyDefault: 'No accounts to show here.',
+      needFollowing: 'Followers loaded. Now drop your "following.json" (or HTML) file to compare.',
+      needFollowers: 'Following loaded. Now drop your "followers_1.json" (or HTML) file to compare.',
+      zipReading: (name) => `Reading "${name}"...`,
+      zipUnavailable: 'ZIP reader unavailable. Unzip and drop the JSON/HTML files directly.',
+      zipEmpty: (name) => `No followers/following files found inside "${name}".`,
+      zipErr: (name) => `Could not read "${name}". Make sure it is a valid ZIP archive.`,
+      readErr: (name) => `Could not read "${name}".`,
+      parseErr: (name) => `Could not parse "${name}".`,
+      unsupportedErr: (name) => `Unsupported file: "${name}". Please drop .zip, .json or .html.`,
+      copyErr: 'Could not copy to clipboard. Try downloading TXT instead.',
+      usersCount: (n) => `${n} accounts`,
+      dateLocale: 'en-US',
+    },
+  };
+
   const state = {
-    followersMap: new Map(), // username -> { username, href, timestamp }
-    followingMap: new Map(), // username -> { username, href, timestamp }
-    loadedFiles: [],         // { name, role: 'followers' | 'following', count }
-    unclassifiedFiles: [],   // { id, name, users: Array }
+    lang: localStorage.getItem(STORAGE_KEY_LANG) || 'tr',
+    followersMap: new Map(),
+    followingMap: new Map(),
+    loadedFiles: [],
+    unclassifiedFiles: [],
     activeTab: 'notFollowingBack',
     searchQuery: '',
     sortBy: 'unchecked-first',
@@ -26,7 +180,6 @@
     },
   };
 
-  // DOM elements
   const el = {
     dropzone: document.getElementById('dropzone'),
     fileInput: document.getElementById('fileInput'),
@@ -43,7 +196,10 @@
     guideToggleBtn: document.getElementById('guideToggleBtn'),
     closeGuideBtn: document.getElementById('closeGuideBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
-    themeIcon: document.getElementById('themeIcon'),
+    iconSun: document.getElementById('iconSun'),
+    iconMoon: document.getElementById('iconMoon'),
+    langTrBtn: document.getElementById('langTrBtn'),
+    langEnBtn: document.getElementById('langEnBtn'),
 
     statNotFollowingBack: document.getElementById('statNotFollowingBack'),
     statFollowers: document.getElementById('statFollowers'),
@@ -76,21 +232,53 @@
     loadMoreBtn: document.getElementById('loadMoreBtn'),
   };
 
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.tr[key] || key;
+  }
+
+  // --- Language ---
+  function applyLang(lang) {
+    state.lang = lang === 'en' ? 'en' : 'tr';
+    localStorage.setItem(STORAGE_KEY_LANG, state.lang);
+    document.documentElement.lang = state.lang;
+
+    el.langTrBtn.classList.toggle('active', state.lang === 'tr');
+    el.langEnBtn.classList.toggle('active', state.lang === 'en');
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (key) node.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+      const key = node.getAttribute('data-i18n-html');
+      if (key) node.innerHTML = t(key);
+    });
+
+    el.searchInput.placeholder = t('searchPlaceholder');
+
+    renderLoadedFiles();
+    renderUnclassified();
+    if (!el.dashboard.classList.contains('hidden')) {
+      updateProgressBar();
+      renderList();
+    }
+  }
+
   // --- Theme ---
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEY_THEME);
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = saved || (prefersDark ? 'dark' : 'light');
-    applyTheme(theme);
+    applyTheme(saved || 'light');
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    el.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-    localStorage.setItem(STORAGE_KEY_THEME, theme);
+    const dark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    el.iconSun.classList.toggle('hidden', !dark);
+    el.iconMoon.classList.toggle('hidden', dark);
+    localStorage.setItem(STORAGE_KEY_THEME, dark ? 'dark' : 'light');
   }
 
-  // --- Checked state persistence ---
+  // --- Checked Persistence ---
   function loadCheckedSet() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY_CHECKED);
@@ -104,7 +292,7 @@
     try {
       localStorage.setItem(STORAGE_KEY_CHECKED, JSON.stringify([...state.checkedSet]));
     } catch {
-      // Ignore storage quota errors
+      // ignore
     }
   }
 
@@ -116,11 +304,9 @@
       if (!url.hostname.includes('instagram.com')) return '';
       const parts = url.pathname.split('/').filter(Boolean);
       if (parts.length === 0) return '';
-      // Handle https://www.instagram.com/_u/username
       if (parts[0] === '_u' && parts[1]) {
         return normalizeUsername(parts[1]);
       }
-      // Ignore non-user paths
       const ignored = new Set(['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'direct', 'legal', 'about']);
       if (ignored.has(parts[0].toLowerCase())) return '';
       return normalizeUsername(parts[0]);
@@ -131,8 +317,7 @@
 
   function normalizeUsername(raw) {
     if (!raw || typeof raw !== 'string') return '';
-    let u = raw.trim().replace(/^@+/, '').replace(/\/+$/, '');
-    // Basic sanity check: Instagram usernames contain letters, numbers, periods, underscores
+    const u = raw.trim().replace(/^@+/, '').replace(/\/+$/, '');
     if (!u || /\s/.test(u) || u.length > 64) return '';
     return u.toLowerCase();
   }
@@ -152,7 +337,6 @@
         detectedRole = 'followers';
         entries = data.relationships_followers;
       } else {
-        // Fallback: take the first array property in the object
         for (const [key, val] of Object.entries(data)) {
           if (Array.isArray(val)) {
             entries = val;
@@ -168,30 +352,23 @@
     const users = [];
     for (const item of entries) {
       if (!item || typeof item !== 'object') continue;
-
       const sld = Array.isArray(item.string_list_data) && item.string_list_data.length > 0
         ? item.string_list_data[0]
         : null;
 
       let username = '';
-      if (sld && sld.value) {
-        username = normalizeUsername(sld.value);
-      }
-      if (!username && item.title) {
-        username = normalizeUsername(item.title);
-      }
-      if (!username && sld && sld.href) {
-        username = extractUsernameFromHref(sld.href);
-      }
-      if (!username && item.username) {
-        username = normalizeUsername(item.username);
-      }
-
+      if (sld && sld.value) username = normalizeUsername(sld.value);
+      if (!username && item.title) username = normalizeUsername(item.title);
+      if (!username && sld && sld.href) username = extractUsernameFromHref(sld.href);
+      if (!username && item.username) username = normalizeUsername(item.username);
       if (!username) continue;
 
       const timestamp = sld && typeof sld.timestamp === 'number' ? sld.timestamp : null;
-      const href = `https://www.instagram.com/${username}/`;
-      users.push({ username, href, timestamp });
+      users.push({
+        username,
+        href: `https://www.instagram.com/${username}/`,
+        timestamp,
+      });
     }
 
     return { users, detectedRole };
@@ -203,7 +380,6 @@
     const seen = new Set();
     const users = [];
 
-    // Try to detect role from document title or h1
     let detectedRole = null;
     const headerText = ((doc.title || '') + ' ' + (doc.querySelector('h1')?.textContent || '')).toLowerCase();
     if (headerText.includes('following') || headerText.includes('takip edilen') || headerText.includes('takip ettik')) {
@@ -215,9 +391,7 @@
     for (const a of links) {
       const href = a.getAttribute('href') || '';
       let username = extractUsernameFromHref(href);
-      if (!username) {
-        username = normalizeUsername(a.textContent || '');
-      }
+      if (!username) username = normalizeUsername(a.textContent || '');
       if (!username || seen.has(username)) continue;
       seen.add(username);
       users.push({
@@ -232,7 +406,6 @@
 
   function classifyFileName(fileName) {
     const base = fileName.split(/[\/\\]/).pop().toLowerCase();
-    // Ignore unrelated files inside Instagram ZIPs
     const irrelevantKeywords = [
       'pending_follow',
       'recent_follow_requests',
@@ -249,16 +422,12 @@
       return 'ignore';
     }
 
-    // Match following.json / following_1.json / following.html
     if (/^following(_\d+)?\.(json|html?)$/.test(base) || (base.includes('following') && !base.includes('follower'))) {
       return 'following';
     }
-
-    // Match followers_1.json / followers.json / followers_1.html
     if (/^followers(_\d+)?\.(json|html?)$/.test(base) || base.includes('follower')) {
       return 'followers';
     }
-
     return null;
   }
 
@@ -275,10 +444,10 @@
 
       if (lowerName.endsWith('.zip')) {
         if (typeof JSZip === 'undefined') {
-          showStatus('ZIP okuyucu yüklenemedi. İnternet bağlantını kontrol et veya ZIP içindeki JSON/HTML dosyalarını çıkarıp sürükle.', 'error');
+          showStatus(t('zipUnavailable'), 'error');
           continue;
         }
-        showStatus(`"${file.name}" arşivi okunuyor...`, 'info');
+        showStatus(t('zipReading')(file.name), 'info');
         try {
           const zip = await JSZip.loadAsync(file);
           const entries = Object.values(zip.files).filter((f) => !f.dir);
@@ -300,14 +469,11 @@
           }
 
           if (foundInZip === 0) {
-            showStatus(
-              `"${file.name}" içinde takipçi/takip edilen dosyası bulunamadı. Instagram'dan indirirken "Takipçiler ve takip edilenler" bölümünü seçtiğinden emin ol.`,
-              'warning'
-            );
+            showStatus(t('zipEmpty')(file.name), 'warning');
           }
         } catch (err) {
           console.error(err);
-          showStatus(`"${file.name}" okunurken hata oluştu. Geçerli bir ZIP dosyası olduğundan emin ol.`, 'error');
+          showStatus(t('zipErr')(file.name), 'error');
         }
       } else if (lowerName.endsWith('.json') || lowerName.endsWith('.html') || lowerName.endsWith('.htm')) {
         try {
@@ -317,10 +483,10 @@
           processedAny = true;
         } catch (err) {
           console.error(err);
-          showStatus(`"${file.name}" dosyası okunamadı.`, 'error');
+          showStatus(t('readErr')(file.name), 'error');
         }
       } else {
-        showStatus(`Desteklenmeyen dosya türü: "${file.name}". Lütfen .zip, .json veya .html yükle.`, 'warning');
+        showStatus(t('unsupportedErr')(file.name), 'warning');
       }
     }
 
@@ -336,13 +502,11 @@
       parsed = isJson ? parseInstagramJson(content) : parseInstagramHtml(content);
     } catch (err) {
       console.error('Parse error:', fileName, err);
-      showStatus(`"${fileName}" ayrıştırılamadı (geçersiz ${isJson ? 'JSON' : 'HTML'} formatı).`, 'error');
+      showStatus(t('parseErr')(fileName), 'error');
       return;
     }
 
-    if (!parsed.users || parsed.users.length === 0) {
-      return;
-    }
+    if (!parsed.users || parsed.users.length === 0) return;
 
     const role = roleByName || parsed.detectedRole;
     if (role === 'followers' || role === 'following') {
@@ -367,7 +531,7 @@
     state.loadedFiles.push({ name: fileName, role, count: users.length });
   }
 
-  // --- Compute Comparisons ---
+  // --- Compute & Render ---
   function recomputeAndRender() {
     renderLoadedFiles();
     renderUnclassified();
@@ -381,9 +545,9 @@
     }
 
     if (hasFollowers && !hasFollowing) {
-      showStatus('Takipçilerin yüklendi! Şimdi karşılaştırma için "following.json" (veya following.html) dosyasını da sürükle.', 'warning');
+      showStatus(t('needFollowing'), 'warning');
     } else if (!hasFollowers && hasFollowing) {
-      showStatus('Takip ettiklerin yüklendi! Şimdi karşılaştırma için "followers_1.json" (veya followers_1.html) dosyasını da sürükle.', 'warning');
+      showStatus(t('needFollowers'), 'warning');
     } else {
       hideStatus();
     }
@@ -395,20 +559,14 @@
     const mutuals = following.filter((u) => state.followersMap.has(u.username));
     const fans = followers.filter((u) => !state.followingMap.has(u.username));
 
-    state.lists = {
-      notFollowingBack,
-      fans,
-      mutuals,
-      following,
-      followers,
-    };
+    state.lists = { notFollowingBack, fans, mutuals, following, followers };
 
-    // Update stats
-    el.statNotFollowingBack.textContent = notFollowingBack.length.toLocaleString('tr-TR');
-    el.statFollowers.textContent = followers.length.toLocaleString('tr-TR');
-    el.statFollowing.textContent = following.length.toLocaleString('tr-TR');
-    el.statMutuals.textContent = mutuals.length.toLocaleString('tr-TR');
-    el.statFans.textContent = fans.length.toLocaleString('tr-TR');
+    const loc = t('dateLocale');
+    el.statNotFollowingBack.textContent = notFollowingBack.length.toLocaleString(loc);
+    el.statFollowers.textContent = followers.length.toLocaleString(loc);
+    el.statFollowing.textContent = following.length.toLocaleString(loc);
+    el.statMutuals.textContent = mutuals.length.toLocaleString(loc);
+    el.statFans.textContent = fans.length.toLocaleString(loc);
 
     el.tabCountNotFollowingBack.textContent = notFollowingBack.length;
     el.tabCountFans.textContent = fans.length;
@@ -431,9 +589,9 @@
     el.fileBadges.innerHTML = '';
     for (const f of state.loadedFiles) {
       const span = document.createElement('span');
-      span.className = `file-badge ${f.role}`;
-      const label = f.role === 'followers' ? 'Takipçi' : 'Takip Edilen';
-      span.textContent = `${label}: ${f.name} (${f.count})`;
+      span.className = `file-pill ${f.role}`;
+      const label = f.role === 'followers' ? t('roleFollowers') : t('roleFollowing');
+      span.textContent = `${label} · ${f.name} (${f.count})`;
       el.fileBadges.appendChild(span);
     }
   }
@@ -451,21 +609,22 @@
       row.className = 'unclassified-row';
 
       const info = document.createElement('span');
-      info.textContent = `${item.name} (${item.users.length} kişi)`;
+      info.className = 'mono';
+      info.textContent = `${item.name} (${t('usersCount')(item.users.length)})`;
 
       const actions = document.createElement('div');
       actions.className = 'unclassified-actions';
 
       const btnFollowers = document.createElement('button');
-      btnFollowers.className = 'btn btn-secondary btn-sm';
+      btnFollowers.className = 'btn btn-soft btn-sm';
       btnFollowers.type = 'button';
-      btnFollowers.textContent = 'Takipçilerim';
+      btnFollowers.textContent = t('btnFollowers');
       btnFollowers.addEventListener('click', () => assignUnclassified(item.id, 'followers'));
 
       const btnFollowing = document.createElement('button');
-      btnFollowing.className = 'btn btn-primary btn-sm';
+      btnFollowing.className = 'btn btn-ink btn-sm';
       btnFollowing.type = 'button';
-      btnFollowing.textContent = 'Takip Ettiklerim';
+      btnFollowing.textContent = t('btnFollowing');
       btnFollowing.addEventListener('click', () => assignUnclassified(item.id, 'following'));
 
       actions.append(btnFollowers, btnFollowing);
@@ -491,7 +650,7 @@
     el.progressCard.classList.remove('hidden');
     const checkedCount = list.filter((u) => state.checkedSet.has(u.username)).length;
     const pct = Math.round((checkedCount / list.length) * 100);
-    el.progressText.textContent = `${checkedCount} / ${list.length} kişi kontrol edildi (%${pct})`;
+    el.progressText.textContent = t('progressFmt')(checkedCount, list.length, pct);
     el.progressFill.style.width = `${pct}%`;
   }
 
@@ -533,28 +692,32 @@
     if (!ts) return '';
     try {
       const d = new Date(ts * 1000);
-      return d.toLocaleDateString('tr-TR', { year: 'numeric', month: 'short', day: 'numeric' });
+      return d.toLocaleDateString(t('dateLocale'), { year: 'numeric', month: 'short', day: 'numeric' });
     } catch {
       return '';
     }
   }
 
+  function avatarVariant(username) {
+    let sum = 0;
+    for (let i = 0; i < username.length; i++) sum += username.charCodeAt(i);
+    return sum % 4;
+  }
+
   function renderList() {
     const items = getFilteredSortedList();
-    el.visibleCountText.textContent = `${items.length.toLocaleString('tr-TR')} kişi gösteriliyor`;
+    el.visibleCountText.textContent = t('peopleShown')(items.length);
     el.userList.innerHTML = '';
 
     if (items.length === 0) {
       el.emptyState.classList.remove('hidden');
       el.loadMoreWrap.classList.add('hidden');
       if (state.searchQuery) {
-        el.emptyStateText.textContent = `"${state.searchQuery}" ile eşleşen kullanıcı bulunamadı.`;
+        el.emptyStateText.textContent = t('emptySearch')(state.searchQuery);
       } else if (state.activeTab === 'notFollowingBack' && state.followersMap.size > 0 && state.followingMap.size > 0) {
-        el.emptyStateText.textContent = state.hideChecked
-          ? 'Tüm kişileri kontrol ettin! Harika iş.'
-          : 'Harika! Takip ettiğin herkes seni geri takip ediyor.';
+        el.emptyStateText.textContent = state.hideChecked ? t('emptyAllChecked') : t('emptyNoUnfollowers');
       } else {
-        el.emptyStateText.textContent = 'Bu listede gösterilecek kimse yok.';
+        el.emptyStateText.textContent = t('emptyDefault');
       }
       return;
     }
@@ -577,13 +740,12 @@
       checkbox.type = 'checkbox';
       checkbox.className = 'user-check';
       checkbox.checked = isChecked;
-      checkbox.title = 'Kontrol edildi olarak işaretle';
       checkbox.addEventListener('change', () => {
         toggleChecked(user.username, checkbox.checked, li);
       });
 
       const avatar = document.createElement('div');
-      avatar.className = 'avatar';
+      avatar.className = `avatar avatar-${avatarVariant(user.username)}`;
       avatar.textContent = user.username.slice(0, 1);
 
       const meta = document.createElement('div');
@@ -597,21 +759,18 @@
       if (user.timestamp) {
         const dateEl = document.createElement('span');
         dateEl.className = 'user-date';
-        dateEl.textContent = `Tarih: ${formatDate(user.timestamp)}`;
+        dateEl.textContent = formatDate(user.timestamp);
         meta.appendChild(dateEl);
       }
 
       left.append(checkbox, avatar, meta);
 
-      const actions = document.createElement('div');
-      actions.className = 'user-actions';
-
       const link = document.createElement('a');
-      link.className = 'profile-btn';
+      link.className = 'profile-link';
       link.href = user.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = state.activeTab === 'notFollowingBack' ? 'Takipten Çık ↗' : 'Profile Git ↗';
+      link.textContent = state.activeTab === 'notFollowingBack' ? t('unfollowLink') : t('openProfile');
       link.addEventListener('click', () => {
         if (!state.checkedSet.has(user.username)) {
           checkbox.checked = true;
@@ -619,8 +778,7 @@
         }
       });
 
-      actions.appendChild(link);
-      li.append(left, actions);
+      li.append(left, link);
       frag.appendChild(li);
     }
 
@@ -628,8 +786,7 @@
 
     if (items.length > state.visibleLimit) {
       el.loadMoreWrap.classList.remove('hidden');
-      const remaining = items.length - state.visibleLimit;
-      el.loadMoreBtn.textContent = `Daha Fazla Göster (${remaining} kişi kaldı)`;
+      el.loadMoreBtn.textContent = t('loadMoreFmt')(items.length - state.visibleLimit);
     } else {
       el.loadMoreWrap.classList.add('hidden');
     }
@@ -645,12 +802,10 @@
     }
     saveCheckedSet();
     updateProgressBar();
-    if (state.hideChecked && checked) {
-      renderList();
-    }
+    if (state.hideChecked && checked) renderList();
   }
 
-  // --- Export Helpers ---
+  // --- Export ---
   function downloadFile(filename, content, mimeType) {
     const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -673,7 +828,7 @@
   function exportCsv() {
     const items = getFilteredSortedList();
     if (items.length === 0) return;
-    const header = 'username,profile_url,date,checked';
+    const header = 'username,profile_url,date,reviewed';
     const rows = items.map((u) => {
       const dateStr = u.timestamp ? new Date(u.timestamp * 1000).toISOString().slice(0, 10) : '';
       const checkedStr = state.checkedSet.has(u.username) ? 'yes' : 'no';
@@ -688,13 +843,12 @@
     const text = items.map((u) => `@${u.username}`).join('\n');
     try {
       await navigator.clipboard.writeText(text);
-      const orig = el.copyListBtn.textContent;
-      el.copyListBtn.textContent = '✅ Kopyalandı!';
+      el.copyListBtn.textContent = t('copied');
       setTimeout(() => {
-        el.copyListBtn.textContent = orig;
-      }, 1800);
+        el.copyListBtn.textContent = t('copy');
+      }, 1600);
     } catch {
-      showStatus('Panoya kopyalanamadı. TXT olarak indirebilirsin.', 'warning');
+      showStatus(t('copyErr'), 'warning');
     }
   }
 
@@ -707,16 +861,16 @@
       { username: 'zeynep_kaya', href: 'https://www.instagram.com/zeynep_kaya/', timestamp: now - 86400 * 90 },
       { username: 'mert.demir', href: 'https://www.instagram.com/mert.demir/', timestamp: now - 86400 * 60 },
       { username: 'elif_sahin', href: 'https://www.instagram.com/elif_sahin/', timestamp: now - 86400 * 15 },
-      { username: 'gizli_hayran99', href: 'https://www.instagram.com/gizli_hayran99/', timestamp: now - 86400 * 5 },
+      { username: 'studio.ceramics', href: 'https://www.instagram.com/studio.ceramics/', timestamp: now - 86400 * 5 },
     ];
     const demoFollowing = [
       { username: 'ahmet.yilmaz', href: 'https://www.instagram.com/ahmet.yilmaz/', timestamp: now - 86400 * 130 },
       { username: 'zeynep_kaya', href: 'https://www.instagram.com/zeynep_kaya/', timestamp: now - 86400 * 95 },
       { username: 'mert.demir', href: 'https://www.instagram.com/mert.demir/', timestamp: now - 86400 * 61 },
-      { username: 'unlu_fenomen', href: 'https://www.instagram.com/unlu_fenomen/', timestamp: now - 86400 * 200 },
       { username: 'eski_arkadas', href: 'https://www.instagram.com/eski_arkadas/', timestamp: now - 86400 * 45 },
-      { username: 'marka_hesabi', href: 'https://www.instagram.com/marka_hesabi/', timestamp: now - 86400 * 10 },
-      { username: 'geri_takip_etmeyen', href: 'https://www.instagram.com/geri_takip_etmeyen/', timestamp: now - 86400 * 2 },
+      { username: 'minimal.journal', href: 'https://www.instagram.com/minimal.journal/', timestamp: now - 86400 * 200 },
+      { username: 'kahve.dunyasi', href: 'https://www.instagram.com/kahve.dunyasi/', timestamp: now - 86400 * 10 },
+      { username: 'geri_takip_yok', href: 'https://www.instagram.com/geri_takip_yok/', timestamp: now - 86400 * 2 },
     ];
 
     addUsersToRole('demo_followers_1.json', demoFollowers, 'followers');
@@ -736,17 +890,15 @@
     recomputeAndRender();
   }
 
-  // --- Status Banner ---
   function showStatus(msg, type = 'info') {
     el.statusBanner.textContent = msg;
-    el.statusBanner.className = `status-banner ${type}`;
+    el.statusBanner.className = `notice ${type}`;
   }
 
   function hideStatus() {
     el.statusBanner.classList.add('hidden');
   }
 
-  // --- Tabs ---
   function setActiveTab(tabName) {
     state.activeTab = tabName;
     state.visibleLimit = PAGE_SIZE;
@@ -756,23 +908,18 @@
     renderList();
   }
 
-  // --- Event Listeners ---
   function bindEvents() {
-    // Theme toggle
+    el.langTrBtn.addEventListener('click', () => applyLang('tr'));
+    el.langEnBtn.addEventListener('click', () => applyLang('en'));
+
     el.themeToggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // Guide toggle
-    el.guideToggleBtn.addEventListener('click', () => {
-      el.guideSection.classList.toggle('hidden');
-    });
-    el.closeGuideBtn.addEventListener('click', () => {
-      el.guideSection.classList.add('hidden');
-    });
+    el.guideToggleBtn.addEventListener('click', () => el.guideSection.classList.toggle('hidden'));
+    el.closeGuideBtn.addEventListener('click', () => el.guideSection.classList.add('hidden'));
 
-    // Dropzone click & drag-drop
     el.selectFilesBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       el.fileInput.click();
@@ -806,24 +953,20 @@
       });
     });
     el.dropzone.addEventListener('drop', (e) => {
-      if (e.dataTransfer?.files?.length) {
-        handleFiles(e.dataTransfer.files);
-      }
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
     });
 
     el.clearAllBtn.addEventListener('click', clearAll);
 
-    // Tabs & Stat cards
     document.querySelectorAll('.tab').forEach((btn) => {
       btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
     });
-    document.querySelectorAll('.stat-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        if (card.dataset.tab) setActiveTab(card.dataset.tab);
+    document.querySelectorAll('.summary-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        if (tile.dataset.tab) setActiveTab(tile.dataset.tab);
       });
     });
 
-    // Search, sort, filter
     el.searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       state.visibleLimit = PAGE_SIZE;
@@ -838,7 +981,6 @@
       renderList();
     });
 
-    // Progress reset
     el.resetProgressBtn.addEventListener('click', () => {
       state.checkedSet.clear();
       saveCheckedSet();
@@ -846,12 +988,10 @@
       renderList();
     });
 
-    // Export
     el.copyListBtn.addEventListener('click', copyList);
     el.exportTxtBtn.addEventListener('click', exportTxt);
     el.exportCsvBtn.addEventListener('click', exportCsv);
 
-    // Load more
     el.loadMoreBtn.addEventListener('click', () => {
       state.visibleLimit += PAGE_SIZE;
       renderList();
@@ -860,4 +1000,5 @@
 
   initTheme();
   bindEvents();
+  applyLang(state.lang);
 })();

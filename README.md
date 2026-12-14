@@ -1,63 +1,51 @@
-# Instagram Unfollower Tracking App (UnfollowTrack)
+# unfollowtrack — Instagram Unfollower Tracker
 
-Instagram'da **seni geri takip etmeyenleri** şifreni vermeden, hesap kısıtlanma riski olmadan ve **%100 tarayıcı içinde** bulan sade ve hızlı web uygulaması.
-
-## Özellikler
-
-- **🔒 %100 Gizlilik & Güvenlik:** Şifre istemez, sunucu kullanmaz. Yüklediğin dosyalar yalnızca kendi tarayıcında işlenir ve cihazından dışarı çıkmaz.
-- **📂 Sürükle & Bırak Desteği:**
-  - Instagram'dan indirilen **`.zip`** arşivini doğrudan açmadan yükleyebilirsin.
-  - Ayrı ayrı **`.json`** (`followers_1.json`, `followers_2.json`, `following.json`) veya **`.html`** (`followers_1.html`, `following.html`) dosyalarını destekler.
-  - Güncel Instagram formatlarını (`/_u/username`, `relationships_following`, birden fazla `followers_*.json`) otomatik tanır.
-- **📊 Detaylı Analiz Sekmeleri:**
-  - **Seni Takip Etmeyenler** (sen takip ediyorsun, o etmiyor)
-  - **Senin Takip Etmediklerin** (seni takip ediyor, sen etmiyorsun)
-  - **Karşılıklı Takipler**
-  - **Tüm Takipçilerin** ve **Tüm Takip Ettiklerin**
-- **⚡ Tek Tıkla Profile Git & İlerleme Takibi:**
-  - Her kişinin yanındaki **Takipten Çık ↗** butonu doğrudan Instagram profilini yeni sekmede açar ve o kişiyi otomatik olarak *kontrol edildi* şeklinde işaretler.
-  - İşaretlerin tarayıcıda (`localStorage`) saklanır; sayfayı yenilesen bile kaldığın yerden devam edebilirsin.
-- **🔎 Arama, Sıralama & Dışa Aktarma:**
-  - Kullanıcı adına göre anlık arama, A-Z / Z-A / takip tarihine göre sıralama.
-  - Listeyi **TXT**, **CSV** olarak indirme veya tek tıkla panoya kopyalama.
-- **🌙 Açık / Koyu Tema** ve **Demo Verisi** ile tek tıkla deneme.
+> **TR:** Instagram'da seni geri takip etmeyenleri şifreni vermeden, %100 tarayıcı içinde bulan sade web uygulaması.
+> **EN:** A lightweight, privacy-first web app to find who doesn't follow you back on Instagram — runs 100% locally in your browser with no password required.
 
 ---
 
-## Instagram Verilerimi Nasıl İndiririm?
+## Türkçe
 
-1. Instagram uygulamasında veya web'de şu yolu izle:
-   **Ayarlar ve hareketler → Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini dışa aktar / indir**
-2. **Bilgilerinin bir kısmı** seçeneğini seç ve yalnızca **Bağlantılar → Takipçiler ve takip edilenler** kutucuğunu işaretle (böylece dosya dakikalar içinde hazır olur).
-3. Tarih aralığını **Tüm zamanlar**, formatı **JSON** (veya **HTML**) olarak seçip indir.
-4. İndirdiğin `.zip` dosyasını (veya içindeki `.json` / `.html` dosyalarını) uygulamaya sürükleyip bırak.
+### Özellikler
+- **Tamamen gizli:** Şifre istemez, sunucu kullanmaz. Yüklediğin dosyalar yalnızca kendi tarayıcında işlenir.
+- **Sürükle & bırak:** Instagram'dan indirilen `.zip` arşivini açmadan doğrudan bırakabilir veya ayrı `.json` / `.html` dosyalarını yükleyebilirsin.
+- **Karşılaştırma sekmeleri:** Seni takip etmeyenler, takip etmediklerin, karşılıklı takipler, takipçilerin ve takip ettiklerin.
+- **Tek tıkla profile git & ilerleme takibi:** Her hesabın yanındaki buton Instagram profilini yeni sekmede açar ve o kişiyi otomatik işaretler (tarayıcıda saklanır).
+- **TR / EN dil desteği**, açık/koyu tema, arama, sıralama ve TXT/CSV dışa aktarma.
+
+### Instagram verilerini nasıl indirirsin?
+1. Instagram'da **Ayarlar → Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir** yolunu aç.
+2. **Bilgilerinin bir kısmı** → **Bağlantılar → Takipçiler ve takip edilenler** kutusunu işaretle.
+3. Tarih aralığını **Tüm zamanlar**, formatı **JSON** (veya HTML) seçip indir.
+4. İndirdiğin `.zip` dosyasını (veya içindeki `.json` / `.html` dosyalarını) uygulamaya bırak.
 
 ---
 
-## Tek Tuşla Otomatik Takipten Çıkarma Neden Yok?
+## English
 
-Instagram'ın güvenlik kuralları gereği başka bir web sitesinin arka planda senin adına otomatik "Takipten Çık" isteği göndermesine izin verilmez; bunu zorlayan üçüncü parti araçlar hesabın kısıtlanmasına veya kapanmasına yol açabilir.
+### Features
+- **100% private:** No login, no backend. All files are parsed locally in your browser.
+- **Drag & drop:** Drop the official Instagram `.zip` export directly, or individual `.json` / `.html` files (`followers_1.json`, `following.json`, etc.).
+- **Comparison tabs:** Not following back, accounts you don't follow back, mutuals, followers, and following.
+- **One-click profile jump & progress tracking:** Clicking a user opens their Instagram profile in a new tab and marks them as reviewed in `localStorage`.
+- **TR / EN language toggle**, light/dark mode, search, sorting, and TXT/CSV export.
 
-Bunun yerine **UnfollowTrack**, her kişi için tek tıkla Instagram profilini açar ve kimi kontrol ettiğini otomatik takip eder — böylece hesabın için **%100 güvenli** şekilde hızlıca temizlik yapabilirsin.
+### How to export your Instagram data
+1. Open Instagram **Settings → Accounts Center → Your information and permissions → Download your information**.
+2. Choose **Some of your information** and select **Connections → Followers and following**.
+3. Set Date range to **All time** and Format to **JSON** (or HTML).
+4. Drop the downloaded `.zip` archive (or extracted `.json` / `.html` files) into the app.
 
 ---
 
-## GitHub Pages ile Canlıya Alma
+## GitHub Pages
 
-Bu proje tamamen statik (`index.html`, `style.css`, `app.js`) dosyalardan oluşur; herhangi bir build adımı gerekmez:
+1. Go to **Settings → Pages** in your repository.
+2. Under **Source**, choose `Deploy from a branch`.
+3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. Live URL: `https://selimbedirhan.github.io/instagram_unfollower_tracking_app/`
 
-1. GitHub reponda **Settings → Pages** bölümüne git.
-2. **Source** olarak `Deploy from a branch` seç.
-3. Branch olarak **`main`**, klasör olarak **`/ (root)`** seçip **Save**'e tıkla.
-4. 1–2 dakika içinde siten şu adreste yayında olur:
-   `https://selimbedirhan.github.io/instagram_unfollower_tracking_app/`
+---
 
-## Yerel Olarak Çalıştırma
-
-Sadece `index.html` dosyasını tarayıcıda açabilir veya yerel bir sunucu başlatabilirsin:
-
-```bash
-python3 -m http.server 8000
-```
-
-Ardından `http://localhost:8000` adresine git.
+made by **sbö**

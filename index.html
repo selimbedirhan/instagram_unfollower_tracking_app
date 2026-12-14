@@ -3,244 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instagram Takip Etmeyenler — Güvenli Takipçi Analizi</title>
-  <meta name="description" content="Instagram'da seni takip etmeyenleri şifre vermeden, %100 tarayıcıda çalışan güvenli araçla hemen bul." />
+  <title>unfollowtrack — Instagram Takip Analizi</title>
+  <meta name="description" content="Instagram'da seni takip etmeyenleri şifre vermeden, tamamen tarayıcında bul. / Find who doesn't follow you back on Instagram privately in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </span>
-        <span class="brand-name">Unfollow<strong>Track</strong></span>
-      </div>
+      <a href="#" class="brand" id="brandHome">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">unfollowtrack</span>
+      </a>
 
-      <div class="topbar-actions">
-        <button id="guideToggleBtn" class="btn btn-ghost btn-sm" type="button">
-          Nasıl İndiririm?
-        </button>
-        <button id="themeToggleBtn" class="btn btn-icon" type="button" aria-label="Temayı değiştir" title="Açık / Koyu Tema">
-          <span id="themeIcon">🌙</span>
+      <div class="topbar-right">
+        <button id="guideToggleBtn" class="link-btn" type="button" data-i18n="navGuide">Nasıl indirilir?</button>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="langTrBtn" class="lang-btn active" type="button" data-lang="tr">TR</button>
+          <button id="langEnBtn" class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Toggle theme" title="Tema / Theme">
+          <svg id="iconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container main-content">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="privacy-pill">
-        <span class="dot"></span>
-        %100 Tarayıcıda Çalışır • Şifre Gerekmez • Verilerin Cihazından Çıkmaz
-      </div>
-      <h1>Seni Takip Etmeyenleri <span class="gradient-text">Saniyeler İçinde</span> Bul</h1>
-      <p class="hero-sub">
-        Instagram'dan indirdiğin <strong>ZIP</strong>, <strong>JSON</strong> veya <strong>HTML</strong> dosyalarını aşağıya sürükle.
-        Seni geri takip etmeyenleri anında listele ve tek tıkla profiline gidip takipten çıkar.
+  <main class="container main">
+    <!-- Intro -->
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">Şifresiz • Tamamen tarayıcında çalışır</p>
+      <h1 data-i18n="heroTitle">Seni geri takip etmeyenleri sessizce bul.</h1>
+      <p class="lead" data-i18n="heroSub">
+        Instagram'dan indirdiğin ZIP, JSON veya HTML dosyasını aşağıya bırak. Verilerin hiçbir sunucuya gitmez; liste anında karşılaştırılır ve tek tıkla profillere gidebilirsin.
+      </p>
+      <p class="lead-alt" data-i18n="heroSubAlt">
+        Drop your Instagram export (ZIP, JSON or HTML) below. Everything stays in your browser — no login, no server.
       </p>
     </section>
 
-    <!-- Collapsible Guide -->
-    <section id="guideSection" class="card guide-card hidden" aria-label="Instagram verilerini indirme rehberi">
-      <div class="card-header">
-        <h2>📥 Instagram Verilerimi Nasıl İndiririm?</h2>
-        <button id="closeGuideBtn" class="btn btn-ghost btn-sm" type="button">Kapat ✕</button>
+    <!-- Guide -->
+    <section id="guideSection" class="panel guide-panel hidden" aria-label="Guide">
+      <div class="panel-head">
+        <h2 data-i18n="guideTitle">Instagram verilerini nasıl indirirsin?</h2>
+        <button id="closeGuideBtn" class="link-btn" type="button" data-i18n="close">Kapat</button>
       </div>
-      <ol class="guide-steps">
-        <li>
-          <strong>Instagram Uygulaması veya Web:</strong>
-          <code>Ayarlar ve hareketler</code> → <code>Hesaplar Merkezi</code> → <code>Bilgilerin ve izinlerin</code> → <code>Bilgilerini dışa aktar / indir</code> yolunu izle.
+      <ol class="guide-list">
+        <li data-i18n-html="guideStep1">
+          Instagram'da <strong>Ayarlar → Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir</strong> yolunu aç.
         </li>
-        <li>
-          <strong>Sadece Takipçileri Seç:</strong>
-          <code>Bilgilerinin bir kısmı</code> seçeneğini seç ve sadece <strong>Bağlantılar → Takipçiler ve takip edilenler</strong> kutucuğunu işaretle (çok hızlı hazırlanır).
+        <li data-i18n-html="guideStep2">
+          <strong>Bilgilerinin bir kısmı</strong> seçeneğinden yalnızca <strong>Bağlantılar → Takipçiler ve takip edilenler</strong> kutusunu işaretle.
         </li>
-        <li>
-          <strong>Format ve Tarih Aralığı:</strong>
-          Tarih aralığını <strong>Tüm zamanlar</strong>, formatı <strong>JSON</strong> (veya <strong>HTML</strong>) seçip talebi oluştur.
+        <li data-i18n-html="guideStep3">
+          Tarih aralığını <strong>Tüm zamanlar</strong>, formatı <strong>JSON</strong> (veya HTML) seçip indir.
         </li>
-        <li>
-          <strong>Sürükle & Bırak:</strong>
-          İndirdiğin <code>.zip</code> dosyasını hiç açmadan doğrudan aşağıdaki alana bırakabilirsin! Ya da içindeki <code>followers_1.json</code> ve <code>following.json</code> (veya <code>.html</code>) dosyalarını birlikte sürükleyebilirsin.
+        <li data-i18n-html="guideStep4">
+          Gelen <code>.zip</code> dosyasını açmadan aşağıya sürükle. İstersen içindeki <code>followers_1.json</code> ve <code>following.json</code> dosyalarını da bırakabilirsin.
         </li>
       </ol>
     </section>
 
-    <!-- Upload Dropzone -->
-    <section class="card upload-card">
-      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Dosya yükleme alanı">
+    <!-- Upload Area -->
+    <section class="panel upload-panel">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload files">
         <input id="fileInput" type="file" multiple accept=".zip,.json,.html,.htm" hidden />
-        <div class="dropzone-icon">📂</div>
-        <h3>Dosyalarını Buraya Sürükle veya Tıkla</h3>
-        <p class="dropzone-hint">
-          Instagram <strong>.zip</strong> arşivi veya <strong>followers / following (.json / .html)</strong> dosyalarını destekler.
-          Birden fazla <code>followers_1</code>, <code>followers_2</code> dosyasını aynı anda bırakabilirsin.
+
+        <div class="dropzone-glyph" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+
+        <h3 data-i18n="dropTitle">Dosyalarını buraya sürükle</h3>
+        <p class="drop-note" data-i18n-html="dropHint">
+          <code>.zip</code> arşivi veya <code>followers</code> / <code>following</code> (<code>.json</code>, <code>.html</code>) dosyaları desteklenir.
         </p>
-        <div class="dropzone-buttons">
-          <button id="selectFilesBtn" class="btn btn-primary" type="button">Dosya Seç</button>
-          <button id="demoBtn" class="btn btn-secondary" type="button">✨ Demo Verisiyle Dene</button>
+
+        <div class="drop-actions">
+          <button id="selectFilesBtn" class="btn btn-ink" type="button" data-i18n="chooseFiles">Dosya Seç</button>
+          <button id="demoBtn" class="btn btn-soft" type="button" data-i18n="tryDemo">Örnek veriyle bak</button>
         </div>
       </div>
 
-      <!-- Loaded files status -->
-      <div id="loadedFilesBar" class="loaded-files hidden">
-        <div class="loaded-files-info">
-          <div id="fileBadges" class="file-badges"></div>
-        </div>
-        <button id="clearAllBtn" class="btn btn-ghost btn-sm danger-text" type="button">Temizle</button>
+      <!-- Loaded files -->
+      <div id="loadedFilesBar" class="loaded-bar hidden">
+        <div id="fileBadges" class="file-pills"></div>
+        <button id="clearAllBtn" class="link-btn danger-link" type="button" data-i18n="clear">Temizle</button>
       </div>
 
-      <!-- Unclassified files manual assignment (if user renamed files) -->
-      <div id="unclassifiedBox" class="unclassified-box hidden">
-        <p class="unclassified-title">⚠️ Bazı dosyaların türünü adından anlayamadık. Lütfen hangisi olduğunu seç:</p>
+      <!-- Manual classification fallback -->
+      <div id="unclassifiedBox" class="notice notice-butter hidden">
+        <p class="notice-title" data-i18n="unclassifiedTitle">Bu dosyaların türünü adından anlayamadık, hangisi olduğunu seç:</p>
         <div id="unclassifiedList" class="unclassified-list"></div>
       </div>
 
-      <!-- Status / Error banner -->
-      <div id="statusBanner" class="status-banner hidden" role="status"></div>
+      <!-- Status message -->
+      <div id="statusBanner" class="notice hidden" role="status"></div>
     </section>
 
-    <!-- Results Dashboard -->
+    <!-- Results -->
     <section id="dashboard" class="dashboard hidden">
-      <!-- Stats -->
-      <div class="stats-grid">
-        <div class="stat-card stat-highlight" data-tab="notFollowingBack">
-          <span class="stat-label">Seni Takip Etmeyenler</span>
-          <strong id="statNotFollowingBack" class="stat-value">0</strong>
-          <span class="stat-sub">Sen takip ediyorsun, o etmiyor</span>
-        </div>
-        <div class="stat-card" data-tab="followers">
-          <span class="stat-label">Takipçilerin</span>
-          <strong id="statFollowers" class="stat-value">0</strong>
-          <span class="stat-sub">Seni takip edenler</span>
-        </div>
-        <div class="stat-card" data-tab="following">
-          <span class="stat-label">Takip Ettiklerin</span>
-          <strong id="statFollowing" class="stat-value">0</strong>
-          <span class="stat-sub">Senin takip ettiklerin</span>
-        </div>
-        <div class="stat-card" data-tab="mutuals">
-          <span class="stat-label">Karşılıklı Takip</span>
-          <strong id="statMutuals" class="stat-value">0</strong>
-          <span class="stat-sub">İkiniz de takip ediyorsunuz</span>
-        </div>
-        <div class="stat-card" data-tab="fans">
-          <span class="stat-label">Senin Takip Etmediklerin</span>
-          <strong id="statFans" class="stat-value">0</strong>
-          <span class="stat-sub">Seni takip ediyor, sen etmiyorsun</span>
-        </div>
+      <!-- Summary strip -->
+      <div class="summary-grid">
+        <button type="button" class="summary-tile tile-blush" data-tab="notFollowingBack">
+          <span class="tile-label" data-i18n="statNotFollowingBack">Seni takip etmeyen</span>
+          <strong id="statNotFollowingBack" class="tile-num">0</strong>
+        </button>
+        <button type="button" class="summary-tile tile-sage" data-tab="followers">
+          <span class="tile-label" data-i18n="statFollowers">Takipçi</span>
+          <strong id="statFollowers" class="tile-num">0</strong>
+        </button>
+        <button type="button" class="summary-tile tile-lavender" data-tab="following">
+          <span class="tile-label" data-i18n="statFollowing">Takip edilen</span>
+          <strong id="statFollowing" class="tile-num">0</strong>
+        </button>
+        <button type="button" class="summary-tile tile-cream" data-tab="mutuals">
+          <span class="tile-label" data-i18n="statMutuals">Karşılıklı</span>
+          <strong id="statMutuals" class="tile-num">0</strong>
+        </button>
+        <button type="button" class="summary-tile tile-oat" data-tab="fans">
+          <span class="tile-label" data-i18n="statFans">Takip etmediklerin</span>
+          <strong id="statFans" class="tile-num">0</strong>
+        </button>
       </div>
 
-      <!-- Progress bar for unfollow tracking -->
-      <div id="progressCard" class="card progress-card">
-        <div class="progress-header">
-          <div>
-            <strong>Kontrol İlerlemesi</strong>
-            <span id="progressText" class="muted">0 / 0 kişi kontrol edildi</span>
+      <!-- Progress -->
+      <div id="progressCard" class="panel progress-panel">
+        <div class="progress-top">
+          <div class="progress-label-row">
+            <span class="progress-title" data-i18n="progressTitle">Kontrol durumu</span>
+            <span id="progressText" class="mono muted">0 / 0</span>
           </div>
-          <button id="resetProgressBtn" class="btn btn-ghost btn-sm" type="button">İşaretleri Sıfırla</button>
+          <button id="resetProgressBtn" class="link-btn" type="button" data-i18n="resetMarks">İşaretleri sıfırla</button>
         </div>
-        <div class="progress-track">
+        <div class="progress-bar">
           <div id="progressFill" class="progress-fill" style="width: 0%"></div>
         </div>
-        <p class="progress-note">
-          💡 <strong>İpucu:</strong> "Profile Git ↗" butonuna bastığında kişinin Instagram profili yeni sekmede açılır ve listede otomatik olarak <em>kontrol edildi</em> diye işaretlenir. (Instagram güvenlik kuralları gereği başka bir siteden otomatik takipten çıkarma yapılamaz; bu yöntem hesabın için %100 güvenlidir.)
+        <p class="progress-hint" data-i18n="progressHint">
+          "Profile git" dediğinde Instagram sayfası yeni sekmede açılır ve kişi listede otomatik işaretlenir. Instagram kuralları gereği dışarıdan otomatik takipten çıkarma yapılmaz.
         </p>
       </div>
 
-      <!-- Main List Card -->
-      <div class="card list-card">
-        <!-- Tabs -->
+      <!-- Directory Panel -->
+      <div class="panel list-panel">
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="notFollowingBack" role="tab">
-            Seni Takip Etmeyenler <span id="tabCountNotFollowingBack" class="tab-count">0</span>
+            <span data-i18n="tabNotFollowingBack">Seni takip etmeyenler</span>
+            <span id="tabCountNotFollowingBack" class="tab-num">0</span>
           </button>
           <button class="tab" data-tab="fans" role="tab">
-            Senin Takip Etmediklerin <span id="tabCountFans" class="tab-count">0</span>
+            <span data-i18n="tabFans">Takip etmediklerin</span>
+            <span id="tabCountFans" class="tab-num">0</span>
           </button>
           <button class="tab" data-tab="mutuals" role="tab">
-            Karşılıklı <span id="tabCountMutuals" class="tab-count">0</span>
+            <span data-i18n="tabMutuals">Karşılıklı</span>
+            <span id="tabCountMutuals" class="tab-num">0</span>
           </button>
           <button class="tab" data-tab="following" role="tab">
-            Takip Ettiklerin <span id="tabCountFollowing" class="tab-count">0</span>
+            <span data-i18n="tabFollowing">Takip ettiklerin</span>
+            <span id="tabCountFollowing" class="tab-num">0</span>
           </button>
           <button class="tab" data-tab="followers" role="tab">
-            Takipçilerin <span id="tabCountFollowers" class="tab-count">0</span>
+            <span data-i18n="tabFollowers">Takipçilerin</span>
+            <span id="tabCountFollowers" class="tab-num">0</span>
           </button>
         </div>
 
-        <!-- Toolbar -->
-        <div class="toolbar">
-          <div class="search-wrap">
-            <span class="search-icon">🔍</span>
+        <div class="controls">
+          <div class="search-field">
+            <svg class="search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
             <input id="searchInput" type="search" placeholder="Kullanıcı adı ara..." autocomplete="off" />
           </div>
 
-          <div class="toolbar-controls">
-            <select id="sortSelect" aria-label="Sıralama">
-              <option value="unchecked-first">Kontrol Edilmemişler Üstte</option>
-              <option value="az">A → Z</option>
-              <option value="za">Z → A</option>
-              <option value="newest">En Yeni Takip</option>
-              <option value="oldest">En Eski Takip</option>
+          <div class="control-group">
+            <select id="sortSelect" aria-label="Sort">
+              <option value="unchecked-first" data-i18n="sortUnchecked">İşaretlenmemişler üstte</option>
+              <option value="az" data-i18n="sortAZ">A → Z</option>
+              <option value="za" data-i18n="sortZA">Z → A</option>
+              <option value="newest" data-i18n="sortNewest">En yeni</option>
+              <option value="oldest" data-i18n="sortOldest">En eski</option>
             </select>
 
-            <label class="checkbox-pill">
+            <label class="toggle-check">
               <input id="hideCheckedToggle" type="checkbox" />
-              <span>Kontrol edilenleri gizle</span>
+              <span data-i18n="hideChecked">İşaretlileri gizle</span>
             </label>
           </div>
         </div>
 
-        <!-- Export row -->
-        <div class="export-bar">
-          <span id="visibleCountText" class="muted">0 kişi gösteriliyor</span>
-          <div class="export-actions">
-            <button id="copyListBtn" class="btn btn-ghost btn-sm" type="button">📋 Kopyala</button>
-            <button id="exportTxtBtn" class="btn btn-ghost btn-sm" type="button">📄 TXT İndir</button>
-            <button id="exportCsvBtn" class="btn btn-ghost btn-sm" type="button">📊 CSV İndir</button>
+        <div class="subbar">
+          <span id="visibleCountText" class="mono muted">0</span>
+          <div class="subbar-actions">
+            <button id="copyListBtn" class="link-btn" type="button" data-i18n="copy">Kopyala</button>
+            <span class="sep">·</span>
+            <button id="exportTxtBtn" class="link-btn" type="button">TXT</button>
+            <span class="sep">·</span>
+            <button id="exportCsvBtn" class="link-btn" type="button">CSV</button>
           </div>
         </div>
 
-        <!-- User List -->
         <ul id="userList" class="user-list"></ul>
 
-        <!-- Empty State -->
-        <div id="emptyState" class="empty-state hidden">
-          <div class="empty-emoji">🎉</div>
-          <p id="emptyStateText">Bu listede gösterilecek kimse yok!</p>
+        <div id="emptyState" class="empty hidden">
+          <p id="emptyStateText"></p>
         </div>
 
-        <!-- Load more button for huge accounts -->
-        <div id="loadMoreWrap" class="load-more-wrap hidden">
-          <button id="loadMoreBtn" class="btn btn-secondary" type="button">Daha Fazla Göster</button>
+        <div id="loadMoreWrap" class="load-more hidden">
+          <button id="loadMoreBtn" class="btn btn-soft" type="button"></button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>
-        Verilerin tamamen kendi tarayıcında işlenir; hiçbir bilgi sunucuya gönderilmez veya kaydedilmez.
-        <br />
-        Açık kaynak • GitHub Pages uyumlu
-      </p>
+    <div class="container footer-inner">
+      <p class="footer-note" data-i18n="footerPrivacy">Tüm işlemler cihazında gerçekleşir, hiçbir veri kaydedilmez.</p>
+      <p class="footer-credit">made by <strong>sbö</strong></p>
     </div>
   </footer>
 
-  <!-- JSZip for reading Instagram .zip exports directly in the browser -->
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="app.js"></script>
 </body>
