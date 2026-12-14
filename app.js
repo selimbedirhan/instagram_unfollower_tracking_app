@@ -132,6 +132,8 @@
       emptyDefault: 'Bu listede gösterilecek kimse yok.',
       needFollowing: 'Takipçilerin yüklendi. Karşılaştırma için "following.json" (veya HTML) dosyasını da bırak.',
       needFollowers: 'Takip ettiklerin yüklendi. Karşılaştırma için "followers_1.json" (veya HTML) dosyasını da bırak.',
+      dateRangeWarning: (fCount, fYear, fgCount, fgYear) =>
+        `Dikkat: Takipçi listen eksik görünüyor! Takip ettiklerin ${fgYear} yılından beri (${fgCount} kişi) gelirken, takipçi dosyan sadece ${fYear} ve sonrası (${fCount} kişi) içeriyor. Instagram varsayılan olarak "Son 1 yıl" seçili indirir; bu yüzden eski takipçilerin yanlışlıkla "geri takip etmeyen" görünebilir. Lütfen Instagram'dan indirirken Tarih aralığını "Tüm zamanlar" seç.`,
       zipReading: (name) => `"${name}" arşivi okunuyor...`,
       zipUnavailable: 'ZIP okuyucu yüklenemedi. ZIP içindeki JSON/HTML dosyalarını çıkarıp bırakabilirsin.',
       zipEmpty: (name) => `"${name}" içinde desteklenen Instagram dosyası bulunamadı.`,
@@ -276,6 +278,8 @@
       emptyDefault: 'No accounts to show here.',
       needFollowing: 'Followers loaded. Now drop your "following.json" (or HTML) file to compare.',
       needFollowers: 'Following loaded. Now drop your "followers_1.json" (or HTML) file to compare.',
+      dateRangeWarning: (fCount, fYear, fgCount, fgYear) =>
+        `Warning: Your followers list looks incomplete! Your following list goes back to ${fgYear} (${fgCount} accounts), while your followers file only starts in ${fYear} (${fCount} accounts). Instagram defaults to "Last year" when exporting — older followers will falsely appear as unfollowers. Please re-export with Date range set to "All time".`,
       zipReading: (name) => `Reading "${name}"...`,
       zipUnavailable: 'ZIP reader unavailable. Unzip and drop the JSON/HTML files directly.',
       zipEmpty: (name) => `No supported Instagram files found inside "${name}".`,
@@ -966,7 +970,22 @@
     } else if (state.followersMap.size === 0 && state.followingMap.size > 0) {
       showStatus(t('needFollowers'), 'warning');
     } else {
-      hideStatus();
+      const fTimes = Array.from(state.followersMap.values()).map((u) => u.timestamp).filter(Boolean);
+      const fgTimes = Array.from(state.followingMap.values()).map((u) => u.timestamp).filter(Boolean);
+      if (fTimes.length > 0 && fgTimes.length > 0) {
+        const minF = Math.min(...fTimes);
+        const minFg = Math.min(...fgTimes);
+        // If followers starts > 18 months later than following, Instagram likely exported "Last year" only
+        if (minF - minFg > 86400 * 540) {
+          const fYear = new Date(minF * 1000).getFullYear();
+          const fgYear = new Date(minFg * 1000).getFullYear();
+          showStatus(t('dateRangeWarning')(state.followersMap.size, fYear, state.followingMap.size, fgYear), 'warning');
+        } else {
+          hideStatus();
+        }
+      } else {
+        hideStatus();
+      }
     }
 
     const followers = Array.from(state.followersMap.values());
