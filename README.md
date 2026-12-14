@@ -1,50 +1,57 @@
-# unfollowtrack — Instagram Unfollower Tracker
+# unfollowtrack — Instagram Analytics & Unfollower Tracker
 
-> **TR:** Instagram'da seni geri takip etmeyenleri şifreni vermeden, %100 tarayıcı içinde bulan sade web uygulaması.
-> **EN:** A lightweight, privacy-first web app to find who doesn't follow you back on Instagram — runs 100% locally in your browser with no password required.
+> **TR:** Instagram'da seni geri takip etmeyenleri, bekleyen isteklerini, beğeni/yorum istatistiklerini ve son taramadan beri takipten çıkanları şifre vermeden, %100 tarayıcında analiz eden sade web uygulaması.
+> **EN:** A calm, privacy-first Instagram export analyzer — track unfollowers, pending requests, likes/comments charts, whitelist protection, and follower changes over time, 100% locally in your browser.
 
 ---
 
 ## Türkçe
 
 ### Özellikler
-- **Tamamen gizli:** Şifre istemez, sunucu kullanmaz. Yüklediğin dosyalar yalnızca kendi tarayıcında işlenir.
-- **Sürükle & bırak:** Instagram'dan indirilen `.zip` arşivini açmadan doğrudan bırakabilir veya ayrı `.json` / `.html` dosyalarını yükleyebilirsin.
-- **Karşılaştırma sekmeleri:** Seni takip etmeyenler, takip etmediklerin, karşılıklı takipler, takipçilerin ve takip ettiklerin.
-- **Tek tıkla profile git & ilerleme takibi:** Her hesabın yanındaki buton Instagram profilini yeni sekmede açar ve o kişiyi otomatik işaretler (tarayıcıda saklanır).
-- **TR / EN dil desteği**, açık/koyu tema, arama, sıralama ve TXT/CSV dışa aktarma.
+- **Tamamen gizli:** Şifre istemez, sunucu kullanmaz. Yüklediğin `.zip`, `.json` veya `.html` dosyaları yalnızca kendi tarayıcında işlenir.
+- **Analiz Raporu & Sade Grafikler:**
+  - Takip dengesi ve karşılıklılık oranı grafiği (Donut)
+  - Yıllara göre takip ettiklerin grafiği
+  - En uzun süredir geri takip etmeyenler özeti
+  - Tek tıkla **PDF / Yazdır** raporu
+- **Bağlantılar & Beyaz Liste (Koru):**
+  - Seni takip etmeyenler, takip etmediklerin, karşılıklı takipler, bekleyen takip isteklerin (`pending_follow_requests.json`), son takipten çıktıkların, yakın arkadaşların ve engellenenler.
+  - Ünlü veya arkadaş hesapları **Koru** ile beyaz listeye alma (`localStorage`).
+  - Tek tıkla Instagram profilini açma, otomatik ilerleme takibi, TXT/CSV indirme ve panoya kopyalama.
+- **Beğeniler & Yorumlar (`liked_posts.json`, `post_comments_1.json`):**
+  - En çok beğendiğin hesaplar grafiği (tıklayıp filtreleme) ve yıllara göre beğeni dağılımı.
+  - Beğendiğin gönderilere tek tıkla gidip temizleme listesi.
+- **Geçmiş Karşılaştırma (Snapshot):**
+  - Taramalarını tarayıcında özet olarak kaydedip bir sonraki ZIP yüklediğinde **"Son taramadan beri seni kim takipten çıktı & yeni kim takip etti?"** farkını otomatik görme.
+- **TR / EN dil desteği** ve açık/koyu pastel tema.
 
 ### Instagram verilerini nasıl indirirsin?
 1. Instagram'da **Ayarlar → Hesaplar Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir** yolunu aç.
-2. **Bilgilerinin bir kısmı** → **Bağlantılar → Takipçiler ve takip edilenler** kutusunu işaretle.
+2. **Bilgilerinin bir kısmı** → **Bağlantılar → Takipçiler ve takip edilenler** (ve istersen **Beğenmeler**, **Yorumlar**) kutularını işaretle.
 3. Tarih aralığını **Tüm zamanlar**, formatı **JSON** (veya HTML) seçip indir.
-4. İndirdiğin `.zip` dosyasını (veya içindeki `.json` / `.html` dosyalarını) uygulamaya bırak.
+4. İndirdiğin `.zip` dosyasını açmadan uygulamaya sürükle.
 
 ---
 
 ## English
 
 ### Features
-- **100% private:** No login, no backend. All files are parsed locally in your browser.
-- **Drag & drop:** Drop the official Instagram `.zip` export directly, or individual `.json` / `.html` files (`followers_1.json`, `following.json`, etc.).
-- **Comparison tabs:** Not following back, accounts you don't follow back, mutuals, followers, and following.
-- **One-click profile jump & progress tracking:** Clicking a user opens their Instagram profile in a new tab and marks them as reviewed in `localStorage`.
-- **TR / EN language toggle**, light/dark mode, search, sorting, and TXT/CSV export.
+- **100% private:** No login, no backend. All `.zip`, `.json`, and `.html` files are parsed locally in your browser.
+- **Analytics Report & Clean Charts:**
+  - Follow balance & reciprocity donut chart
+  - Follows-by-year bar chart
+  - Longest non-reciprocal follows spotlight & 1-click **PDF / Print** report
+- **Connections & Whitelist Protection:**
+  - Not following back, fans, mutuals, pending follow requests, recently unfollowed, close friends, and blocked accounts.
+  - **Protect** button to whitelist friends/favorites, 1-click profile links, review progress tracking, and TXT/CSV export.
+- **Likes & Comments (`liked_posts.json`, `post_comments_1.json`):**
+  - Most-liked accounts bar chart (click to filter), likes-by-year chart, and a post-by-post review list.
+- **History Diff (Snapshots):**
+  - Save lightweight snapshots locally and automatically see **who unfollowed you** and **new followers** next time you drop an export.
+- **TR / EN language toggle** and light/dark pastel themes.
 
-### How to export your Instagram data
-1. Open Instagram **Settings → Accounts Center → Your information and permissions → Download your information**.
-2. Choose **Some of your information** and select **Connections → Followers and following**.
-3. Set Date range to **All time** and Format to **JSON** (or HTML).
-4. Drop the downloaded `.zip` archive (or extracted `.json` / `.html` files) into the app.
-
----
-
-## GitHub Pages
-
-1. Go to **Settings → Pages** in your repository.
-2. Under **Source**, choose `Deploy from a branch`.
-3. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-4. Live URL: `https://selimbedirhan.github.io/instagram_unfollower_tracking_app/`
+### GitHub Pages
+Live URL: https://selimbedirhan.github.io/instagram_unfollower_tracking_app/
 
 ---
 
