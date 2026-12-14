@@ -28,10 +28,11 @@
         'Tarih aralığını <strong>Tüm zamanlar</strong>, formatı <strong>JSON</strong> (veya HTML) seçip indir.',
       guideStep4:
         'Gelen <code>.zip</code> dosyasını açmadan aşağıya sürükle. Tüm veriler otomatik algılanır.',
-      dropTitle: 'Dosyalarını buraya sürükle',
+      dropTitle: 'Dosya veya klasörü buraya sürükle',
       dropHint:
-        'Instagram <code>.zip</code> arşivi veya <code>followers</code>, <code>following</code>, <code>pending_follow_requests</code>, <code>liked_posts</code> (<code>.json</code>, <code>.html</code>) dosyaları desteklenir.',
+        'Instagram <code>.zip</code> arşivi, zipten çıkarılmış <strong>klasör</strong> veya <code>followers</code> / <code>following</code> / <code>liked_posts</code> (<code>.json</code>, <code>.html</code>) desteklenir.',
       chooseFiles: 'Dosya Seç',
+      chooseFolder: 'Klasör Seç',
       tryDemo: 'Örnek veriyle incele',
       clear: 'Temizle',
       unclassifiedTitle: 'Bu dosyaların türünü adından anlayamadık, hangisi olduğunu seç:',
@@ -171,10 +172,11 @@
         'Set Date range to <strong>All time</strong> and Format to <strong>JSON</strong> (or HTML), then create files.',
       guideStep4:
         'Drop the downloaded <code>.zip</code> directly below — everything is detected automatically.',
-      dropTitle: 'Drop your files here',
+      dropTitle: 'Drop files or folder here',
       dropHint:
-        'Supports Instagram <code>.zip</code> archives or <code>followers</code>, <code>following</code>, <code>pending_follow_requests</code>, <code>liked_posts</code> (<code>.json</code>, <code>.html</code>).',
+        'Supports Instagram <code>.zip</code> archives, an unzipped <strong>folder</strong>, or <code>followers</code> / <code>following</code> / <code>liked_posts</code> (<code>.json</code>, <code>.html</code>).',
       chooseFiles: 'Choose files',
+      chooseFolder: 'Choose folder',
       tryDemo: 'Explore sample data',
       clear: 'Clear',
       unclassifiedTitle: "Couldn't tell the type from the filename — pick which list it belongs to:",
@@ -341,7 +343,9 @@
   const el = {
     dropzone: document.getElementById('dropzone'),
     fileInput: document.getElementById('fileInput'),
+    folderInput: document.getElementById('folderInput'),
     selectFilesBtn: document.getElementById('selectFilesBtn'),
+    selectFolderBtn: document.getElementById('selectFolderBtn'),
     demoBtn: document.getElementById('demoBtn'),
     loadedFilesBar: document.getElementById('loadedFilesBar'),
     fileBadges: document.getElementById('fileBadges'),
@@ -556,12 +560,43 @@
     return u.toLowerCase();
   }
 
-  function parseInstagramJson(text) {
+  function findLabelValue(node, targetLabel) {
+    if (!node) return null;
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        const res = findLabelValue(item, targetLabel);
+        if (res) return res;
+      }
+      return null;
+    }
+    if (typeof node === 'object') {
+      if (node.label === targetLabel && (node.href || node.value)) {
+        return node.href || node.value;
+      }
+      if (Array.isArray(node.dict)) {
+        const res = findLabelValue(node.dict, targetLabel);
+        if (res) return res;
+      }
+      if (Array.isArray(node.label_values)) {
+        const res = findLabelValue(node.label_values, targetLabel);
+        if (res) return res;
+      }
+    }
+    return null;
+  }
+
+  function parseInstagramJson(text, roleHint = null) {
     const data = JSON.parse(text);
-    let detectedRole = null;
+    let detectedRole = roleHint;
     let entries = [];
 
     if (Array.isArray(data)) {
+      if (roleHint === 'likes') {
+        return { likes: parseLikedEntries(data), detectedRole: 'likes' };
+      }
+      if (roleHint === 'comments') {
+        return { commentsCount: data.length, detectedRole: 'comments' };
+      }
       entries = data;
     } else if (data && typeof data === 'object') {
       if (Array.isArray(data.likes_media_likes)) {
@@ -605,18 +640,35 @@
     const users = [];
     for (const item of entries) {
       if (!item || typeof item !== 'object') continue;
+
+      let username = '';
+      let timestamp = typeof item.timestamp === 'number' ? item.timestamp : null;
+
+      // 2026 Meta label_values format
+      if (Array.isArray(item.label_values)) {
+        const lvUser = findLabelValue(item.label_values, 'Username');
+        if (lvUser) username = normalizeUsername(lvUser);
+        if (!username) {
+          const lvUrl = findLabelValue(item.label_values, 'URL');
+          if (lvUrl) username = extractUsernameFromHref(lvUrl);
+        }
+      }
+
+      // Classic string_list_data format
       const sld = Array.isArray(item.string_list_data) && item.string_list_data.length > 0
         ? item.string_list_data[0]
         : null;
 
-      let username = '';
-      if (sld && sld.value) username = normalizeUsername(sld.value);
+      if (!username && sld && sld.value) username = normalizeUsername(sld.value);
       if (!username && item.title) username = normalizeUsername(item.title);
       if (!username && sld && sld.href) username = extractUsernameFromHref(sld.href);
       if (!username && item.username) username = normalizeUsername(item.username);
       if (!username) continue;
 
-      const timestamp = sld && typeof sld.timestamp === 'number' ? sld.timestamp : null;
+      if (!timestamp && sld && typeof sld.timestamp === 'number') {
+        timestamp = sld.timestamp;
+      }
+
       users.push({
         username,
         href: `https://www.instagram.com/${username}/`,
@@ -632,6 +684,19 @@
     for (let i = 0; i < entries.length; i++) {
       const item = entries[i];
       if (!item || typeof item !== 'object') continue;
+
+      // 2026 Meta label_values format
+      if (Array.isArray(item.label_values)) {
+        const postUrl = findLabelValue(item.label_values, 'URL') || '';
+        const ownerUsername = findLabelValue(item.label_values, 'Username');
+        const username = normalizeUsername(ownerUsername || '') || 'instagram_user';
+        const href = postUrl.includes('instagram.com') ? postUrl : `https://www.instagram.com/${username}/`;
+        const timestamp = typeof item.timestamp === 'number' ? item.timestamp : null;
+        out.push({ id: `${href}|${timestamp || i}`, username, href, timestamp });
+        continue;
+      }
+
+      // Classic likes_media_likes format
       const sld = Array.isArray(item.string_list_data) && item.string_list_data.length > 0
         ? item.string_list_data[0]
         : null;
@@ -704,6 +769,59 @@
     return null;
   }
 
+  // --- Folder Traversal Helpers ---
+  const SKIP_DIRS = new Set(['media', 'messages', 'ads_information', 'logged_information', 'preferences', 'apps_and_websites_off_of_instagram']);
+
+  function handleFolderFiles(fileList) {
+    const matched = Array.from(fileList || []).filter((f) => {
+      const lower = f.name.toLowerCase();
+      if (!lower.endsWith('.json') && !lower.endsWith('.html') && !lower.endsWith('.htm')) return false;
+      const role = classifyFileName(f.name);
+      return role && role !== 'ignore';
+    });
+    if (matched.length === 0) {
+      showStatus(t('zipEmpty')('folder'), 'warning');
+      return;
+    }
+    handleFiles(matched);
+  }
+
+  async function collectSupportedFilesFromEntries(entries) {
+    const files = [];
+
+    async function walk(entry) {
+      if (entry.isFile) {
+        const lower = entry.name.toLowerCase();
+        if (lower.endsWith('.zip')) {
+          const f = await new Promise((res) => entry.file(res, () => res(null)));
+          if (f) files.push(f);
+          return;
+        }
+        if (!lower.endsWith('.json') && !lower.endsWith('.html') && !lower.endsWith('.htm')) return;
+        const role = classifyFileName(entry.name);
+        if (!role || role === 'ignore') return;
+        const f = await new Promise((res) => entry.file(res, () => res(null)));
+        if (f) files.push(f);
+      } else if (entry.isDirectory) {
+        if (SKIP_DIRS.has(entry.name.toLowerCase())) return;
+        const reader = entry.createReader();
+        // readEntries returns batches (max 100 per call), loop until empty
+        while (true) {
+          const batch = await new Promise((res) => reader.readEntries(res, () => res([])));
+          if (!batch || batch.length === 0) break;
+          for (const child of batch) {
+            await walk(child);
+          }
+        }
+      }
+    }
+
+    for (const entry of entries) {
+      await walk(entry);
+    }
+    return files;
+  }
+
   // --- File Ingestion ---
   async function handleFiles(fileList) {
     const files = Array.from(fileList || []);
@@ -771,7 +889,7 @@
     const isJson = fileName.toLowerCase().endsWith('.json');
     let parsed;
     try {
-      parsed = isJson ? parseInstagramJson(content) : parseInstagramHtml(content);
+      parsed = isJson ? parseInstagramJson(content, roleByName) : parseInstagramHtml(content);
     } catch (err) {
       console.error('Parse error:', fileName, err);
       showStatus(t('parseErr')(fileName), 'error');
@@ -1792,6 +1910,10 @@
       e.stopPropagation();
       el.fileInput.click();
     });
+    el.selectFolderBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.folderInput.click();
+    });
     el.demoBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       loadDemoData();
@@ -1807,6 +1929,10 @@
       handleFiles(e.target.files);
       el.fileInput.value = '';
     });
+    el.folderInput.addEventListener('change', (e) => {
+      handleFolderFiles(e.target.files);
+      el.folderInput.value = '';
+    });
 
     ['dragenter', 'dragover'].forEach((evt) => {
       el.dropzone.addEventListener(evt, (e) => {
@@ -1820,7 +1946,23 @@
         el.dropzone.classList.remove('dragover');
       });
     });
-    el.dropzone.addEventListener('drop', (e) => {
+    el.dropzone.addEventListener('drop', async (e) => {
+      const items = e.dataTransfer?.items;
+      if (items && items.length > 0 && typeof items[0].webkitGetAsEntry === 'function') {
+        const entries = Array.from(items)
+          .map((it) => it.webkitGetAsEntry())
+          .filter(Boolean);
+        const hasDir = entries.some((en) => en.isDirectory);
+        if (hasDir) {
+          const matchedFiles = await collectSupportedFilesFromEntries(entries);
+          if (matchedFiles.length > 0) {
+            handleFiles(matchedFiles);
+          } else {
+            showStatus(t('zipEmpty')(entries[0].name), 'warning');
+          }
+          return;
+        }
+      }
       if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
     });
 
